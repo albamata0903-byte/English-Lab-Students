@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading Detectives · English Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3fc;color:#211d38;font:1.13rem/1.6 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}small{font-size:.88rem}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button{font:inherit;font-weight:680;min-height:44px;background:white;color:#211d38;border:1px solid #b9b1d5;border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left}button:hover{border-color:#5a35ba}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #754ffd;outline-offset:3px}.active,.main{background:#402783;color:white}.hero{background:#231a48;color:white;border-radius:24px;padding:clamp(20px,5vw,40px);margin-bottom:18px}.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.06;margin:8px 0}.eyebrow{color:#bbf6de;font-size:.9rem;letter-spacing:.08em;font-weight:800}.hero p{margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:15px}.card{background:white;border-radius:18px;padding:clamp(16px,3vw,26px);margin-bottom:15px;border:1px solid #ddd7f3}h2,h3,p{margin:0 0 .65em}h2{font-size:1.45rem;line-height:1.2}.tip{background:#ffefb1;padding:13px;border-radius:12px;margin:12px 0}.item{border-top:1px solid #e8e4f2;margin-top:18px;padding-top:16px}.options,.controls{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:1 1 120px}.ok{background:#cef4de;border-color:#207748}.wrong{background:#ffe0e4;border-color:#a23544}.feedback{margin-top:8px;min-height:1.5em}.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.words details{background:#e8e1ff;padding:10px 12px;border-radius:10px}.words summary,summary{cursor:pointer;font-weight:750}.reading{background:#e2f6f0}.paragraph{padding:10px 0;border-bottom:1px solid #bdddd3}.paragraph:last-child{border:0}.line{display:flex;gap:10px}.line b{color:#206653}.split{display:grid;grid-template-columns:1fr 1.15fr;gap:15px;align-items:start}@media(max-width:740px){.split{display:block}}textarea{font:inherit;width:100%;min-height:74px;padding:8px;border:1px solid #b9b1d5;border-radius:10px;resize:vertical}.foot{margin-top:10px;display:flex;gap:8px;justify-content:space-between}.muted{color:#514665}progress{width:100%;accent-color:#6339bb}@media print{nav,.foot,button,progress{display:none}.hero{color:#211d38;background:white;padding:0}.card{break-inside:avoid}.split{display:block}}
+</style>
+<main><header><span>English Lab / Reading</span><small id="score"></small></header><nav id="nav" aria-label="Lesson sections"></nav><progress id="progress" aria-label="Questions answered correctly"></progress><section id="screen"></section><div class="foot" id="foot"></div></main>
+<script>
+const stages=['Word bank','Word games','Reading 1','Reading 2','Final mission'];
+const words=[['noticeboard','A board where you put messages.'],['shelf','A flat place for books or other things.'],['pocket','A little space in a bag or jacket.'],['label','A small note with a name or information.'],['lost','You cannot find it.'],['owner','The person a thing belongs to.'],['return','Give something back.'],['sign up','Put your name on a list to join.'],['bring','Take something with you to a place.'],['borrow','Use something and give it back later.'],['supplies','Things you need for an activity.'],['meeting point','The place where people meet.']];
+const data=[
+[
+['My pencil case is missing. It is …',['borrowed','lost','new'],1,'Lost means you cannot find it.'],
+['I can see the club poster on the …',['pocket','owner','noticeboard'],2,'People put posters and messages on a noticeboard.'],
+['Please give my notebook back. Please … it.',['return','bring','borrow'],0,'Return means give back.'],
+['I want to join the club. I need to …',['bring','sign up','return'],1,'You sign up when you put your name on the list.'],
+['I have no ruler. Can I … yours for a minute?',['return','label','borrow'],2,'Borrow means use it now and give it back later.'],
+['Pens, paper and glue are school …',['supplies','pockets','owners'],0,'Supplies are things you need for a task.'],
+['The book belongs to Ella. Ella is its …',['label','owner','shelf'],1,'The owner is the person the book belongs to.'],
+['There is a little note with my name on the bag. It is a …',['shelf','pocket','label'],2,'A label can tell you who an object belongs to.'],
+['Where do we all meet first? At the …',['meeting point','owner','supplies'],0,'A meeting point is the place to meet.']
+],
+[
+['What is the notice about?',['A new art club','A lost schoolbag','A broken shelf'],1,'Paragraph 1: the writer says the schoolbag is lost.'],
+['Where was the bag at break time?',['On a shelf','In the library','Under a bench'],2,'Paragraph 1: “At break time it was under the bench.”'],
+['What is inside the small pocket?',['A bus card','A green notebook','A pencil case'],0,'Paragraph 2: “my bus card is in the small pocket.”'],
+['The green notebook has a star on the cover.',['False','True'],1,'Paragraph 2: the green notebook has a yellow star on the cover.'],
+['When can you leave the bag at the school office?',['On Tuesday morning','At break time','Before 4 p.m.'],2,'Paragraph 3 gives the deadline: “before 4 p.m.”'],
+['Why does the writer need the bag today?',['She needs her bus card.','She needs a new pencil case.','She wants to draw a star.'],0,'Paragraph 3 says she needs the card to go home.']
+],
+[
+['What is the main purpose of the email?',['To return a notebook','To describe a lost bag','To give information about a club'],2,'The email tells new members when to meet and what to bring.'],
+['Where should you go first?',['The art room','The library door','The school office'],1,'Paragraph 1: meet at the library door and then go to the art room.'],
+['You must bring coloured pencils.',['False','True'],0,'Paragraph 2 says you can borrow colours there.'],
+['What will you make in the first session?',['A schoolbag label','A noticeboard','A bookmark'],2,'Paragraph 2 says “we will make a bookmark.”'],
+['Who do you tell if you cannot come?',['The school office','The art teacher','A friend'],1,'Paragraph 3 asks you to tell the art teacher.'],
+['What happens first?',['You meet at the library door.','You go to the art room.','You make a bookmark.'],0,'The meeting point comes before the art room and the activity.']
+]];
+const passages=[
+['NOTICE: A lost schoolbag',['I lost my blue schoolbag on Tuesday. At break time it was under the bench in the playground. After lunch, it was not there.','Inside the bag, there is a green notebook with a yellow star on the cover. There is also a red pencil case. My bus card is in the small pocket.','If you find the bag, please leave it at the school office before 4 p.m. I need the bus card to go home. Thank you!']],
+['EMAIL: Your first art club session',['Hi! Thanks for signing up for Art Club! Our first meeting is on Thursday at 4 p.m. Please wait by the library door. We will go to the art room together.','Bring a pencil and a notebook. You can borrow the other supplies, including coloured pencils. In the first session we will make a bookmark.','If you cannot come, please tell the art teacher before Thursday. You can join us the following week. See you soon!']]
+];
+let step=0;const done=new Set(),answers={},notes={};
+const title=['School word bank','The word challenge','A missing schoolbag','The art club email','Your detective report'];
+const intro=['Say a word. Tap to see what it means.','Choose the word that fits. Explain one answer to your partner.','Read the notice. Then answer and point to a clue.','Read the email. Use the same reading steps on your own first.','Say it first. Write short answers.'];
+const hero=()=>`<div class="hero"><div class="eyebrow">READING DETECTIVES</div><h1>${title[step]}</h1><p>${intro[step]}</p></div>`;
+const qs=(group)=>data[group].map(([q,opts,right,why],i)=>{let k=group+'-'+i;return `<div class="item"><p><strong>${i+1}. ${q}</strong></p><div class="options">${opts.map((a,j)=>`<button data-q="${k}" data-a="${j}" aria-pressed="${answers[k]===j}">${a}</button>`).join('')}</div><div class="feedback" aria-live="polite" id="f-${k}"></div></div>`}).join('');
+const model='<div class="tip"><strong>Reading steps</strong><br>1. Read the question. 2. Find a clue in the text. 3. Answer.<br><small>Where? → place · When? → time or day · Why? → reason</small></div>';
+function go(n){step=n;render();window.scrollTo(0,0)}
+function update(){const total=data.flat().length;document.querySelector('#score').textContent=done.size+' / '+total+' correct';const bar=document.querySelector('#progress');bar.max=total;bar.value=done.size;}
+function feedback(k){const [g,i]=k.split('-');const [q,o,r,w]=data[g][i];const a=answers[k];if(a===undefined)return;const ok=a===r;document.querySelectorAll('[data-q="'+k+'"]').forEach(el=>{const sel=+el.dataset.a===a;el.classList.toggle('ok',sel&&ok);el.classList.toggle('wrong',sel&&!ok);el.setAttribute('aria-pressed',sel)});document.getElementById('f-'+k).textContent=ok?'✓ Correct. '+w:(+g>0?'Try again. Go back to the text and find a clue.':'Try again. Check the word bank if you need it.');}
+function render(){
+document.querySelector('#nav').innerHTML=stages.map((s,i)=>`<button class="${i===step?'active':''}" aria-current="${i===step?'step':'false'}" onclick="go(${i})">${s}</button>`).join('');
+let body='';
+if(step===0)body=`<article class="card"><div class="words">${words.map(([w,d])=>`<details><summary>${w}</summary>${d}</details>`).join('')}</div></article><article class="card"><h2>Guess my word</h2><p>Choose a word and read its clue. Your partner guesses. Swap after three words.</p><div class="tip">Start with: “It is a place …” or “It is something you …”</div></article>`;
+if(step===1)body=`<article class="card"><h2>Which word fits?</h2>${qs(0)}</article>`;
+if(step===2||step===3){let [h,t]=passages[step-2];body=model+`<div class="split"><article class="card reading"><h2>${h}</h2>${t.map((v,i)=>`<p class="paragraph line"><b>${i+1}</b><span>${v}</span></p>`).join('')}</article><article class="card"><h2>Find the evidence</h2>${qs(step-1)}</article></div>`;}
+if(step===4)body=`<article class="card"><h2>From the text to your own words</h2><p>Use a sentence starter. You can go back to either reading.</p>
+<p><label for="n1">1. What should you bring to Art Club?</label></p><textarea id="n1" placeholder="I should bring …"></textarea>
+<p><label for="n2">2. Why does the writer need the schoolbag back?</label></p><textarea id="n2" placeholder="The writer needs it because …"></textarea>
+<p><label for="n3">3. Imagine you have lost an object. Describe it and say where you last saw it.</label></p><textarea id="n3" placeholder="I lost my … It is … I last saw it …"></textarea><p class="muted"><small>These answers are for discussion with your teacher.</small></p></article><article class="card"><h2>One last clue</h2><p>Tell your partner one new word and point to one sentence that helped you answer.</p><p id="result"></p></article>`;
+document.querySelector('#screen').innerHTML=hero()+body;
+document.querySelector('#foot').innerHTML=`<span>${step>0?'<button onclick="go(step-1)">Back</button>':''}</span>${step<4?'<button class="main" onclick="go(step+1)">Next section</button>':''}`;
+if(step===4){document.querySelector('#result').textContent='Questions correct: '+done.size+' / '+data.flat().length;document.querySelectorAll('textarea').forEach(el=>{el.value=notes[el.id]||'';el.oninput=()=>notes[el.id]=el.value;});}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let k=b.dataset.q,j=+b.dataset.a,[g,i]=k.split('-');answers[k]=j;if(j===data[g][i][2])done.add(k);else done.delete(k);feedback(k);update();});
+[...new Set([...document.querySelectorAll('[data-q]')].map(e=>e.dataset.q))].forEach(feedback);update();}
+render();
+</script></html>
